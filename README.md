@@ -1,5 +1,11 @@
 # AeroSim
 
+A local quadrotor flight, sensor and navigation simulator for people learning or testing drone control, estimation and route planning without hardware.
+
+Portfolio: https://cv.omnitest.dev/
+
+The GitHub repository is named `aroism`; the project and Python package are called AeroSim.
+
 AeroSim is a local flight, sensor, and navigation laboratory for a quadrotor. The vehicle moves because a fixed-step rigid-body simulation applies rotor thrust, reaction torque, drag, and gravity. The browser renders that state. It does not integrate a second trajectory.
 
 ![Flight Deck, hover held at 1.20 m](docs/images/flight-deck.png)
@@ -59,11 +65,58 @@ Headless:
 .\.venv\Scripts\python -m engine.cli run scenarios/hover.yaml --output data/reports/hover
 ```
 
-Docker (API only):
+Linux or macOS:
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/python -m engine.cli run scenarios/hover.yaml --output data/reports/hover
+```
+
+PyBullet has no prebuilt wheel for every platform, so `pip` may compile it. That needs a C++ compiler (`g++` on Debian or Ubuntu) and takes a few minutes. Headless rendering on Linux also needs `libgl1` and `libglib2.0-0`.
+
+Docker (API only, not tested here):
 
 ```powershell
 docker compose up --build
 ```
+
+## Real output
+
+Headless hover run on 1 November 2026 in a `python:3.12` Linux container:
+
+```text
+$ python -m engine.cli run scenarios/hover.yaml --output /out/hover
+{
+  "position_rmse_m": 0.0,
+  "max_position_error_m": 0.0,
+  "max_tilt_rad": 0.0,
+  "settling_time_s": 0.0,
+  "final_altitude_m": 1.2,
+  "energy_j": 1919.7872362946714,
+  "mean_power_w": 159.71563257507952,
+  "collision_count": 0,
+  "saturation_events": 0,
+  "mission_state": "draft",
+  "success": true,
+  "duration_s": 11.99999999999964,
+  "final_position": [0.0, 0.0, 1.2]
+}
+```
+
+The output folder holds `result.json`, `telemetry.csv`, `telemetry.parquet`, a chart `report.png` and `report.pdf`. The hover scenario starts the vehicle at its setpoint with no wind, so zero position error is what this case should give; it checks that the controller holds, not how it rejects disturbances. The other scenarios were not run for this README. The energy figure comes from the `k ω³` power estimate described under Limitations, not a measurement.
+
+## What was verified
+
+| Check | Result |
+| --- | --- |
+| `pip install -e ".[dev]"` on Python 3.12 Linux | works once a C++ compiler is present for PyBullet |
+| `ruff check engine backend research tests` | clean |
+| `pytest` | 49 tests pass |
+| Headless hover scenario | runs and writes all five outputs (after the report fix in commit `7e304dd`; before that it crashed while writing the PDF, which is also why the CI Python job was red) |
+| CI frontend job | green |
+
+Not run: the frontend dev server and 3D UI, the FastAPI backend by hand, Docker, the Gymnasium environment, and scenarios other than hover. Real time performance is described in `docs/PERFORMANCE.md` but was not measured again.
 
 ## Flight controls
 
@@ -120,6 +173,14 @@ The suite covers frames, rotor allocation, free fall, hover, climb, yaw torque, 
 
 See `docs/` for the coordinate system, physics model, control law, sensors, estimation, planning, missions, validation, and the interface.
 
+## Status
+
+Early, version 0.1, single developer, no known users. It is a learning and experimentation tool, not validated against a real airframe.
+
 ## Layout
 
 `engine/` is the simulator. `backend/` is the API and simulation workers. `frontend/` is the laboratory UI. `scenarios/` are reproducible cases. `tests/` is the automated suite.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
