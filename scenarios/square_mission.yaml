@@ -1,0 +1,34 @@
+scenario_id: square_mission
+description: Take off, fly a short square, and land in the open field.
+seed: 11
+duration_s: 40
+world: open_field
+initial_position: [0.0, 0.0, 0.6]
+position_target: [0.0, 0.0, 0.6]
+initial_motors: hover
+flight_mode: mission
+mission:
+  planner: direct
+  cruise_speed: 1.6
+  max_acceleration: 1.4
+  clearance: 0.4
+  commands:
+    - command: takeoff
+      position: [0.0, 0.0, 1.5]
+      speed: 1.2
+    - command: goto
+      position: [4.0, 0.0, 1.5]
+      speed: 1.6
+      hold_s: 0.4
+    - command: goto
+      position: [4.0, 4.0, 1.5]
+      speed: 1.6
+    - command: goto
+      position: [0.0, 4.0, 1.5]
+      speed: 1.6
+    - command: goto
+      position: [0.0, 0.0, 1.5]
+      speed: 1.6
+    - command: land
+      position: [0.0, 0.0, 0.2]
+      speed: 0.6

@@ -1,0 +1,27 @@
+scenario_id: urban_mission
+description: A* route through the synthetic urban blocks, then a landing.
+seed: 15
+duration_s: 50
+world: urban
+initial_position: [-14.0, 0.0, 0.8]
+position_target: [-14.0, 0.0, 0.8]
+initial_motors: hover
+flight_mode: mission
+mission:
+  planner: astar
+  cruise_speed: 2.0
+  max_acceleration: 1.5
+  clearance: 0.7
+  commands:
+    - command: takeoff
+      position: [-14.0, 0.0, 2.0]
+      speed: 1.2
+    - command: goto
+      position: [14.0, 8.0, 3.0]
+      speed: 2.0
+    - command: land
+      position: [14.0, 8.0, 0.2]
+      speed: 0.6
+environment:
+  wind_velocity: [1.5, 0.0, 0.0]
+  gust_sigma: 0.2

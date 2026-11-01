@@ -1,0 +1,9 @@
+scenario_id: climb
+description: Step the altitude setpoint from 1.0 m to 2.2 m.
+seed: 9
+duration_s: 8
+world: open_field
+initial_position: [0.0, 0.0, 1.0]
+position_target: [0.0, 0.0, 2.2]
+initial_motors: hover
+flight_mode: position_hold

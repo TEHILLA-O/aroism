@@ -1,0 +1,14 @@
+scenario_id: hover
+description: Hold a point in still air. Motors start at the hover trim.
+seed: 7
+duration_s: 12
+world: open_field
+initial_position: [0.0, 0.0, 1.2]
+position_target: [0.0, 0.0, 1.2]
+initial_motors: hover
+flight_mode: position_hold
+controller:
+  state_source: ground_truth
+environment:
+  wind_velocity: [0.0, 0.0, 0.0]
+  gust_sigma: 0.0

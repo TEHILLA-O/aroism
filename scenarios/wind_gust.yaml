@@ -1,0 +1,17 @@
+scenario_id: wind_gust
+description: Hover, then a scheduled crosswind increase at 4 seconds.
+seed: 19
+duration_s: 12
+world: wind_field
+initial_position: [0.0, 0.0, 1.5]
+position_target: [0.0, 0.0, 1.5]
+initial_motors: hover
+flight_mode: position_hold
+environment:
+  wind_velocity: [1.0, 0.0, 0.0]
+  gust_sigma: 0.1
+faults:
+  wind_schedule:
+    - time_s: 4.0
+      wind_velocity: [7.0, 0.5, 0.0]
+      gust_sigma: 0.4

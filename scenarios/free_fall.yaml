@@ -1,0 +1,11 @@
+scenario_id: free_fall
+description: Thrust and drag disabled. Vertical motion should follow gravity.
+seed: 3
+duration_s: 0.6
+world: open_field
+initial_position: [0.0, 0.0, 8.0]
+initial_motors: idle
+thrust_enabled: false
+drag_enabled: false
+flight_mode: manual
+telemetry_hz: 240
