@@ -59,7 +59,7 @@ def write_report(result: dict, telemetry: dict[str, list[float]], destination: s
     pdf.set_auto_page_break(auto=True, margin=14)
     pdf.add_page()
     pdf.set_font("Helvetica", "B", 16)
-    pdf.multi_cell(0, 10, "AeroSim experiment report")
+    pdf.multi_cell(0, 10, "AeroSim experiment report", new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("Helvetica", size=10)
     lines = [
         f"Scenario: {meta.get('scenario_id', 'unknown')}",
@@ -87,11 +87,11 @@ def write_report(result: dict, telemetry: dict[str, list[float]], destination: s
         "GNSS is a local-frame noise model, and battery power is proportional to rotor speed cubed.",
     ]
     for line in lines:
-        pdf.multi_cell(0, 5, line)
+        pdf.multi_cell(0, 5, line, new_x="LMARGIN", new_y="NEXT")
     if chart.exists():
         pdf.add_page()
         pdf.set_font("Helvetica", "B", 12)
-        pdf.multi_cell(0, 8, "Recorded telemetry")
+        pdf.multi_cell(0, 8, "Recorded telemetry", new_x="LMARGIN", new_y="NEXT")
         pdf.image(str(chart), w=180)
     pdf.output(str(destination))
     return destination
